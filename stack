@@ -1,0 +1,106 @@
+#include <iostream>
+using namespace std;
+
+template<typename T>
+class Stack
+{
+    enum {EMPTY = -1};
+    T* arr;
+    int size;
+    int topIndex;
+
+public:
+    Stack() = default;
+    Stack(const Stack&) = delete;
+    Stack& operator=(const Stack&) = delete;
+
+    Stack(int size) : size(size)
+    {
+        arr = new T[size];
+        topIndex = EMPTY;
+    }
+
+    bool IsFull() const
+    {
+        return topIndex == size - 1;
+    }
+
+    bool IsEmpty() const
+    {
+        return topIndex == EMPTY;
+    }
+
+    bool Push(T element)
+    {
+        if (!IsFull())
+        {
+            arr[++topIndex] = element;
+            return true;
+        }
+        return false;
+    }
+
+    T Pop()
+    {
+        if (!IsEmpty())
+            return arr[topIndex--];
+        throw runtime_error("Stack is empty!");
+    }
+
+    T Peek() const
+    {
+        if (!IsEmpty())
+            return arr[topIndex];
+        throw runtime_error("Stack is empty!");
+    }
+
+    int GetCount() const
+    {
+        return topIndex + 1;
+    }
+
+    void Print() const
+    {
+        for (int i = 0; i <= topIndex; i++)
+            cout << arr[i] << " ";
+        cout << endl;
+    }
+
+    ~Stack()
+    {
+        delete[] arr;
+    }
+};
+
+int main()
+{
+    Stack<int> st(10);
+    st.Push(11);
+    st.Push(20);
+    st.Push(31);
+    st.Push(14);
+    st.Print();
+    cout << "Last element: " << st.Peek() << endl;
+    while (!st.IsEmpty())
+        cout << "Element: " << st.Pop() << endl;
+    cout << "Size: " << st.GetCount() << endl;
+
+    cout << "---" << endl;
+
+    Stack<double> ds(5);
+    ds.Push(1.1);
+    ds.Push(2.2);
+    ds.Push(3.3);
+    ds.Print();
+    cout << "Last element: " << ds.Peek() << endl;
+
+    cout << "---" << endl;
+
+    Stack<string> ss(5);
+    ss.Push("hello");
+    ss.Push("world");
+    ss.Push("C++");
+    ss.Print();
+    cout << "Last element: " << ss.Peek() << endl;
+
+}
